@@ -102,6 +102,7 @@ r6502 cpu(memory);
 Arduino machine(cpu);
 ACIA acia;
 sound_sink &sound = machine.sound();
+uint32_t cpu_speed = CLK_1MHZ;
 
 static void file_status() {
 	const char *filename = files.filename();
@@ -146,6 +147,16 @@ static void toggle_sound() {
 #endif
 }
 
+static void toggle_cpu_speed() {
+	if (cpu_speed == CLK_1MHZ) {
+		cpu_speed = CLK_2MHZ;
+		screen.status("2MHz");
+	} else {
+		cpu_speed = CLK_1MHZ;
+		screen.status("1MHz");
+	}
+}
+
 static void function_keys(uint16_t fn) {
 	const char *filename = files.filename();
 
@@ -184,11 +195,17 @@ static void function_keys(uint16_t fn) {
 		monitors.next();
 		cpu.reset();
 		return;
+	case F9:
+		toggle_sound();
+		return;
 	case F10:
+		toggle_cpu_speed();
+		return;
+	case F10 | keys::MOD_CTRL:
 		toggle_cpu_debugging();
 		return;
-	case F11:
-		toggle_sound();
+	case F10 | keys::MOD_SHIFT:
+		screen.statusf("%dHz", machine.current_speed());
 		return;
 	}
 	file_status();
@@ -256,5 +273,5 @@ void setup() {
 }
 
 void loop() {
-	machine.run(CLK_1MHZ);
+	machine.run(cpu_speed);
 }

@@ -28,11 +28,14 @@ Some of the function keys on the PS/2 keyboard control the machine's inner worki
 - F5: change display resolution: 
   - 40x30, 40x15, 45x30, 45x32, 45x16 (on UK101)
   - 32x30, 32x32 (on Superboard)
-- F6: checkpoint to file (default `chkxxx.img`)
+- F6: checkpoint to existing file (default `xxx.chk`)
+- Shift-F6: checkpoint to new file
 - F7: restore from checkpoint (select image with F2)
 - F8: toggle monitor rom
-- F10: toggle CPU debugging on serial port
-- F11: toggle ACIA "sound"
+- F9: toggle ACIA "sound"
+- F10: toggle CPU speed (1<->2MHz)
+- Shift-F10: display current estimate of CPU speed
+- Ctrl-F10: toggle CPU debugging on serial port (if compiled to enable it)
 
 Filename filtering:
 - `Tape` reports only `.bas`, `.ceg` and `.m02` files
